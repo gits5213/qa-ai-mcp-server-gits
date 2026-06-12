@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "qa-ai-mcp-server-gits": {
+      "command": "node",
+      "args": ["${workspaceFolder}/dist/server.js"],
+      "env": {
+        "LOG_LEVEL": "info"
+      }
+    }
+  }
+}

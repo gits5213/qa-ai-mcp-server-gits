@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env
+src/output/**/*
+!src/output/**/.gitkeep
+reports/
+*.log
+playwright-report/
+test-results/
