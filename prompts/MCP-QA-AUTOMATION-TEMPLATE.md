@@ -1,6 +1,6 @@
 # MCP QA Automation — Prompt Template
 
-Use with **qa-ai-mcp-server-gits** in Cursor Agent mode or Claude Desktop.
+Use with **qa-ai-mcp-server-gits** in **Cursor**, **VS Code (GitHub Copilot Agent)**, or **Claude Desktop**.
 
 ## Option A — Use built-in MCP prompt (recommended)
 
@@ -12,7 +12,14 @@ After enabling the MCP server, invoke the prompt:
 | `qa_automation_workflow_example` | Pre-filled login demo (Applitools) |
 | `qa_automation_workflow_short` | Compact workflow prompt |
 
-In Cursor: type `/` or use the MCP prompts picker → select `qa_automation_workflow`.
+In **Cursor** or **VS Code Copilot (Agent mode)**: use the MCP prompts picker → select `qa_automation_workflow`.
+
+### VS Code setup (quick)
+
+1. Install **GitHub Copilot** + **Copilot Chat** extensions
+2. Add `.vscode/mcp.json` (same config as Cursor — see `mcp-config-examples/vscode-npx.json`)
+3. Reload window → Copilot Chat → **Agent** mode
+4. Use MCP prompts or paste templates below
 
 ### Arguments for `qa_automation_workflow`
 

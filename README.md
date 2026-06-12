@@ -36,7 +36,12 @@ Add to your automation project `.vscode/mcp.json`:
 }
 ```
 
-Restart Cursor → **Settings → MCP** → enable `qa-ai-mcp-server-gits`.
+Works in **Cursor** and **VS Code** (same `.vscode/mcp.json` file).
+
+| Editor | Enable steps |
+|--------|----------------|
+| **Cursor** | **Settings → MCP** → enable `qa-ai-mcp-server-gits` → restart |
+| **VS Code** | Install **GitHub Copilot** → open Copilot Chat → **Agent mode** → MCP servers auto-load from `.vscode/mcp.json` → reload window |
 
 ---
 
@@ -55,7 +60,7 @@ Restart Cursor → **Settings → MCP** → enable `qa-ai-mcp-server-gits`.
 
 ## MCP Prompts (4)
 
-Invoke from Cursor MCP prompts picker — no copy-paste needed:
+Invoke from **Cursor** or **VS Code (Copilot)** MCP prompts picker — no copy-paste needed:
 
 | Prompt | Description |
 |--------|-------------|
@@ -109,7 +114,7 @@ MIT © [gits5213](https://github.com/gits5213)
 
 ### Option A — npm (recommended for public users)
 
-No clone required. Cursor runs the server via `npx`:
+No clone required. Cursor and VS Code run the server via `npx`:
 
 ```json
 {
@@ -179,20 +184,72 @@ Restart Claude Desktop after saving.
 
 ---
 
-## 2. Enable in Cursor
+## 2. Enable in Cursor & VS Code
+
+Both editors use the same `.vscode/mcp.json` in your automation project.
+
+### Cursor
 
 1. Open your **automation project** in Cursor (not the MCP server repo)
-2. Ensure `.vscode/mcp.json` contains the config above
+2. Ensure `.vscode/mcp.json` contains the config from [Section 1](#1-installation)
 3. Go to **Cursor Settings → MCP** (or **Features → MCP**)
 4. Enable `qa-ai-mcp-server-gits`
 5. **Restart Cursor**
-6. Confirm you see **6 tools** and **4 prompts**
+6. Open **Agent mode** in chat
+7. Confirm you see **6 tools** and **4 prompts**
+
+### VS Code (with GitHub Copilot)
+
+**Prerequisites:** VS Code 1.99+ and [GitHub Copilot](https://marketplace.visualstudio.com/items?itemName=GitHub.copilot) + [Copilot Chat](https://marketplace.visualstudio.com/items?itemName=GitHub.copilot-chat) extensions.
+
+1. Open your **automation project** in VS Code
+2. Copy config to `.vscode/mcp.json` (same JSON as Cursor — see [mcp-config-examples/vscode-npx.json](./mcp-config-examples/vscode-npx.json))
+3. Run **Developer: Reload Window** from the Command Palette (`Cmd+Shift+P` / `Ctrl+Shift+P`)
+4. Open **Copilot Chat** panel → switch to **Agent** mode
+5. Click the **tools** icon (or type `@`) → verify `qa-ai-mcp-server-gits` tools appear:
+   - `generate_test_scenarios`, `generate_test_cases`, `discover_stable_locators`, `generate_playwright_test`, `run_playwright_test`, `create_bug`
+6. MCP **prompts** (`qa_automation_workflow`, etc.) appear in the prompts/tools picker
+
+**VS Code user-level config (optional)** — applies to all workspaces:
+
+| OS | Path |
+|----|------|
+| macOS | `~/Library/Application Support/Code/User/mcp.json` |
+| Windows | `%APPDATA%\Code\User\mcp.json` |
+| Linux | `~/.config/Code/User/mcp.json` |
+
+```json
+{
+  "mcpServers": {
+    "qa-ai-mcp-server-gits": {
+      "command": "npx",
+      "args": ["-y", "qa-ai-mcp-server-gits"],
+      "env": {
+        "QA_MCP_PROJECT_ROOT": "/absolute/path/to/your/automation-project",
+        "LOG_LEVEL": "info"
+      }
+    }
+  }
+}
+```
+
+> **Tip:** Workspace `.vscode/mcp.json` is preferred — `${workspaceFolder}` resolves correctly per project.
+
+### Verify MCP is working (both editors)
+
+In Agent chat, ask:
+
+```
+List the available MCP tools from qa-ai-mcp-server-gits
+```
+
+You should see all 6 tools. Then try prompt `qa_automation_workflow_example`.
 
 ---
 
 ## 3. Use Built-in MCP Prompts (easiest)
 
-In **Agent mode**, open the MCP **prompts** picker:
+In **Agent mode** (Cursor or VS Code Copilot), open the MCP **prompts** picker:
 
 ### Quick demo — login example
 
@@ -244,7 +301,7 @@ Run these MCP tools **in order** in Agent mode:
 
 ## 5. Copy/Paste Prompt Template
 
-Paste into **Cursor Agent mode** and replace placeholders:
+Paste into **Cursor** or **VS Code Copilot Agent mode** and replace placeholders:
 
 ```
 You are my QA Automation Engineer. Use the qa-ai-mcp-server-gits MCP tools to design, generate, and validate Playwright TypeScript automation.
@@ -392,7 +449,9 @@ GITHUB_REPO=your-automation-repo
 
 | Problem | Solution |
 |---------|----------|
-| MCP tools not visible | Restart Cursor; run `npm run build` if using git clone |
+| MCP tools not visible (Cursor) | Restart Cursor; check **Settings → MCP** is enabled |
+| MCP tools not visible (VS Code) | Reload window; ensure Copilot **Agent** mode; check `.vscode/mcp.json` |
+| `${workspaceFolder}` not resolving (VS Code user config) | Use absolute path or workspace-level `.vscode/mcp.json` |
 | Locator discovery fails | `npx playwright install chromium` |
 | Output not in my project | Set `QA_MCP_PROJECT_ROOT` to `${workspaceFolder}` |
 | Production URL blocked | Set `ALLOW_PRODUCTION_URLS=true` |

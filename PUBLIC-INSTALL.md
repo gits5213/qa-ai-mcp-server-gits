@@ -19,9 +19,9 @@ npm install -g qa-ai-mcp-server-gits
 npm run setup --prefix "$(npm root -g)/qa-ai-mcp-server-gits"
 ```
 
-### 2. Cursor MCP config
+### 2. MCP config (Cursor & VS Code)
 
-Add to your **automation project** `.vscode/mcp.json`:
+Add to your **automation project** `.vscode/mcp.json` (works in both editors):
 
 ```json
 {
@@ -43,13 +43,35 @@ Add to your **automation project** `.vscode/mcp.json`:
 
 > **Important:** Set `QA_MCP_PROJECT_ROOT` to `${workspaceFolder}` so generated tests land in **your project** under `qa-mcp-output/`, not inside `node_modules`.
 
-### 3. Restart Cursor
+Config examples: [mcp-config-examples/cursor-npx.json](./mcp-config-examples/cursor-npx.json) | [vscode-npx.json](./mcp-config-examples/vscode-npx.json)
 
-**Settings → MCP** → enable `qa-ai-mcp-server-gits` → restart.
+### 3. Enable in Cursor
+
+1. **Settings → MCP** → enable `qa-ai-mcp-server-gits`
+2. **Restart Cursor**
+3. Open **Agent mode** in chat
+
+### 3b. Enable in VS Code
+
+**Prerequisites:** [GitHub Copilot](https://marketplace.visualstudio.com/items?itemName=GitHub.copilot) + [Copilot Chat](https://marketplace.visualstudio.com/items?itemName=GitHub.copilot-chat)
+
+1. Open your automation project in VS Code
+2. Ensure `.vscode/mcp.json` exists (same file as Cursor)
+3. **Developer: Reload Window** (`Cmd+Shift+P` / `Ctrl+Shift+P`)
+4. Open **Copilot Chat** → switch to **Agent** mode
+5. Verify tools via the tools picker or ask: `List MCP tools from qa-ai-mcp-server-gits`
+
+**User-level VS Code config (optional):**
+
+| OS | Path |
+|----|------|
+| macOS | `~/Library/Application Support/Code/User/mcp.json` |
+| Windows | `%APPDATA%\Code\User\mcp.json` |
+| Linux | `~/.config/Code/User/mcp.json` |
 
 ### 4. Use built-in MCP prompts (no copy-paste)
 
-In Cursor Agent mode, open the **MCP prompts** picker:
+In **Agent mode** (Cursor or VS Code Copilot), open the **MCP prompts** picker:
 
 | Prompt | Description |
 |--------|-------------|
@@ -77,24 +99,6 @@ Edit `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS):
         "GITHUB_TOKEN": "ghp_your_token",
         "GITHUB_OWNER": "your-org",
         "GITHUB_REPO": "your-repo"
-      }
-    }
-  }
-}
-```
-
----
-
-## VS Code (MCP-compatible extension)
-
-```json
-{
-  "mcpServers": {
-    "qa-ai-mcp-server-gits": {
-      "command": "npx",
-      "args": ["-y", "qa-ai-mcp-server-gits"],
-      "env": {
-        "QA_MCP_PROJECT_ROOT": "${workspaceFolder}"
       }
     }
   }

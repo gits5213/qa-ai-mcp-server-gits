@@ -92,11 +92,12 @@ export function registerWorkflowPrompts(server: McpServer): void {
     () =>
       promptResult(`# qa-ai-mcp-server-gits — Quick Instructions
 
-## Setup (npm)
-1. Add to .vscode/mcp.json:
+## Setup (npm) — Cursor & VS Code
+1. Add to .vscode/mcp.json (same file for both editors):
    "command": "npx", "args": ["-y", "qa-ai-mcp-server-gits"]
 2. Set env: QA_MCP_PROJECT_ROOT=\${workspaceFolder}
-3. Restart Cursor → enable MCP server
+3. Cursor: Settings → MCP → enable → restart → Agent mode
+4. VS Code: Install GitHub Copilot + Copilot Chat → Reload Window → Copilot Agent mode
 
 ## Tools (6)
 - generate_test_scenarios
