@@ -9,19 +9,49 @@
   },
   "scripts": {
     "build": "tsc",
+    "prepublishOnly": "npm run build",
+    "postinstall": "node scripts/postinstall.mjs",
+    "setup": "npx playwright install chromium",
+    "setup:all-browsers": "npx playwright install",
     "start": "node dist/server.js",
     "dev": "tsx src/server.ts",
-    "prepare": "npm run build"
+    "verify": "npm run build && node scripts/verify-all.mjs",
+    "test:mcp": "node scripts/test-mcp-tools.mjs"
   },
   "keywords": [
     "mcp",
+    "mcp-server",
     "qa",
     "playwright",
     "test-automation",
-    "github-issues"
+    "github-issues",
+    "model-context-protocol",
+    "cursor",
+    "claude"
   ],
-  "author": "",
+  "author": "gits5213",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gits5213/qa-ai-mcp-server-gits.git"
+  },
+  "bugs": {
+    "url": "https://github.com/gits5213/qa-ai-mcp-server-gits/issues"
+  },
+  "homepage": "https://github.com/gits5213/qa-ai-mcp-server-gits#readme",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "files": [
+    "dist",
+    "scripts/postinstall.mjs",
+    "mcp-config-examples",
+    "README.md",
+    "PUBLIC-INSTALL.md",
+    "DEPLOYMENT.md",
+    ".env.example"
+  ],
   "engines": {
     "node": ">=18.0.0"
   },

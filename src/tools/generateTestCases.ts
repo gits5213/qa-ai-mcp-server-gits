@@ -1,8 +1,6 @@
 import { z } from "zod";
 import { generateTestCases } from "../services/testCaseService.js";
-import { writeJsonFile } from "../utils/fileUtils.js";
-import path from "node:path";
-import { env } from "../config/env.js";
+import { writeJsonFile, outputPath } from "../utils/fileUtils.js";
 import type { GeneratedScenariosOutput, TestScenario } from "../types/index.js";
 
 const testScenarioSchema = z.object({
@@ -80,8 +78,8 @@ export async function handleGenerateTestCases(
   const slug = (input.featureName ?? "feature")
     .replace(/[^a-zA-Z0-9]+/g, "-")
     .toLowerCase();
-  const outputPath = path.join("src/output/test-cases", `${slug}-test-cases.json`);
-  await writeJsonFile(outputPath, testCases);
+  const outFile = outputPath("testCases", `${slug}-test-cases.json`);
+  await writeJsonFile(outFile, testCases);
 
   return {
     content: [
@@ -90,7 +88,7 @@ export async function handleGenerateTestCases(
         text: JSON.stringify(
           {
             message: "Detailed test cases generated successfully",
-            outputFile: path.join(env.projectRoot, outputPath),
+            outputFile: outFile,
             totalTestCases: testCases.length,
             testCases,
           },

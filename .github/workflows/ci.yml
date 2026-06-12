@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+
+      - name: Build
+        run: npm run build
+
+      - name: Verify MCP tools register
+        run: node scripts/test-mcp-tools.mjs
+
+      - name: Verify services (no browser)
+        run: |
+          node -e "
+          import { generateTestScenarios } from './dist/services/testScenarioService.js';
+          const r = generateTestScenarios({
+            userStory: 'test story',
+            acceptanceCriteria: ['criterion 1'],
+            featureName: 'Test',
+            priority: 'high'
+          });
+          if (r.all.length < 1) process.exit(1);
+          console.log('OK:', r.all.length, 'scenarios');
+          "

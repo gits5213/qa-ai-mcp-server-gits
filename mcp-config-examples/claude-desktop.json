@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "qa-ai-mcp-server-gits": {
+      "command": "npx",
+      "args": ["-y", "qa-ai-mcp-server-gits"],
+      "env": {
+        "QA_MCP_PROJECT_ROOT": "/absolute/path/to/your/automation-project",
+        "LOG_LEVEL": "info",
+        "GITHUB_OWNER": "your-github-org",
+        "GITHUB_REPO": "your-automation-repo",
+        "GITHUB_TOKEN": "ghp_your_personal_access_token"
+      }
+    }
+  }
+}

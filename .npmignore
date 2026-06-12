@@ -1,0 +1,17 @@
+src/
+scripts/
+.env
+.env.*
+!.env.example
+*.log
+test-results/
+playwright-report/
+.git/
+.github/
+.vscode/
+tsconfig.json
+Dockerfile
+*.md
+!README.md
+!PUBLIC-INSTALL.md
+!DEPLOYMENT.md

@@ -1,9 +1,7 @@
 import { z } from "zod";
 import { navigateToUrl, closeBrowser } from "../services/playwrightBrowserService.js";
 import { discoverStableLocators } from "../services/locatorService.js";
-import { writeJsonFile } from "../utils/fileUtils.js";
-import path from "node:path";
-import { env } from "../config/env.js";
+import { writeJsonFile, outputPath } from "../utils/fileUtils.js";
 
 export const discoverStableLocatorsSchema = z.object({
   applicationUrl: z.string().url("applicationUrl must be a valid URL"),
@@ -32,8 +30,8 @@ export async function handleDiscoverStableLocators(
     });
 
     const slug = input.pageName.replace(/[^a-zA-Z0-9]+/g, "-").toLowerCase();
-    const outputPath = path.join("src/output/locators", `${slug}-discovered.json`);
-    await writeJsonFile(outputPath, locators);
+    const outFile = outputPath("locators", `${slug}-discovered.json`);
+    await writeJsonFile(outFile, locators);
 
     return {
       content: [
@@ -44,7 +42,7 @@ export async function handleDiscoverStableLocators(
               message: "Stable locators discovered successfully",
               applicationUrl: input.applicationUrl,
               pageName: input.pageName,
-              outputFile: path.join(env.projectRoot, outputPath),
+              outputFile: outFile,
               totalElements: locators.length,
               locatorPriorityOrder: [
                 "getByRole",

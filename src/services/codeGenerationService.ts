@@ -1,7 +1,7 @@
 import path from "node:path";
 import type { FrameworkConfig, StableLocator, TestCase } from "../types/index.js";
 import { env } from "../config/env.js";
-import { writeJsonFile, writeTextFile } from "../utils/fileUtils.js";
+import { writeJsonFile, writeTextFile, outputPath } from "../utils/fileUtils.js";
 import { logger } from "../utils/logger.js";
 
 export interface GeneratePlaywrightInput {
@@ -305,8 +305,8 @@ export async function generatePlaywrightFramework(
   const files: string[] = [];
 
   const write = async (rel: string, content: string) => {
-    const fullRel = path.join("src/output/generated-tests", kebab, rel);
-    const written = await writeTextFile(fullRel, content);
+    const fullPath = path.join(outputBase, rel);
+    const written = await writeTextFile(fullPath, content);
     files.push(written);
   };
 
@@ -317,15 +317,15 @@ export async function generatePlaywrightFramework(
   await write("utils/assertionUtils.ts", generateAssertionUtils());
   await write("playwright.config.ts", generatePlaywrightConfig(input.frameworkConfig));
 
-  const appDataPath = path.join("src/output/generated-tests", kebab, "data/applicationData.json");
+  const appDataPath = path.join(outputBase, "data/applicationData.json");
   await writeJsonFile(appDataPath, {
     baseUrl: input.applicationUrl,
     expectedUrlFragment: "app.html",
     ...(input.testData ?? {}),
   });
-  files.push(path.join(env.projectRoot, appDataPath));
+  files.push(appDataPath);
 
-  const userDataPath = path.join("src/output/generated-tests", kebab, "data/userData.json");
+  const userDataPath = path.join(outputBase, "data/userData.json");
   await writeJsonFile(userDataPath, {
     validUser: {
       username: "demo_user",
@@ -336,20 +336,19 @@ export async function generatePlaywrightFramework(
       password: "wrong_password",
     },
   });
-  files.push(path.join(env.projectRoot, userDataPath));
+  files.push(userDataPath);
 
-  const globalDataPath = path.join("src/output/generated-tests", kebab, "data/globalData.json");
+  const globalDataPath = path.join(outputBase, "data/globalData.json");
   await writeJsonFile(globalDataPath, {
     timeout: 30000,
     retries: 1,
     environment: "test",
   });
-  files.push(path.join(env.projectRoot, globalDataPath));
+  files.push(globalDataPath);
 
-  // Persist locators reference
-  const locatorsPath = path.join("src/output/locators", `${kebab}-locators.json`);
+  const locatorsPath = outputPath("locators", `${kebab}-locators.json`);
   await writeJsonFile(locatorsPath, input.locators);
-  files.push(path.join(env.projectRoot, locatorsPath));
+  files.push(locatorsPath);
 
   logger.info(`Generated Playwright framework at ${outputBase}`, { fileCount: files.length });
 

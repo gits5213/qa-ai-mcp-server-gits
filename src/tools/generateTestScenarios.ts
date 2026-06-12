@@ -1,8 +1,6 @@
 import { z } from "zod";
 import { generateTestScenarios } from "../services/testScenarioService.js";
-import { writeJsonFile } from "../utils/fileUtils.js";
-import path from "node:path";
-import { env } from "../config/env.js";
+import { writeJsonFile, outputPath } from "../utils/fileUtils.js";
 
 export const generateTestScenariosSchema = z.object({
   userStory: z.string().min(1, "userStory is required"),
@@ -20,8 +18,8 @@ export async function handleGenerateTestScenarios(
   const scenarios = generateTestScenarios(input);
 
   const slug = input.featureName.replace(/[^a-zA-Z0-9]+/g, "-").toLowerCase();
-  const outputPath = path.join("src/output/test-cases", `${slug}-scenarios.json`);
-  await writeJsonFile(outputPath, scenarios);
+  const outFile = outputPath("testCases", `${slug}-scenarios.json`);
+  await writeJsonFile(outFile, scenarios);
 
   return {
     content: [
@@ -30,7 +28,7 @@ export async function handleGenerateTestScenarios(
         text: JSON.stringify(
           {
             message: "Test scenarios generated successfully",
-            outputFile: path.join(env.projectRoot, outputPath),
+            outputFile: outFile,
             summary: {
               positive: scenarios.positive.length,
               negative: scenarios.negative.length,

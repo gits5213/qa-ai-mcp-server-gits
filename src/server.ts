@@ -4,8 +4,7 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import { z } from "zod";
 
 import { logger } from "./utils/logger.js";
-import { ensureDir } from "./utils/fileUtils.js";
-import { env } from "./config/env.js";
+import { env, ensureOutputStructure } from "./config/env.js";
 
 import {
   generateTestScenariosSchema,
@@ -58,17 +57,8 @@ function withValidation<T extends z.ZodType>(
   };
 }
 
-async function ensureOutputDirectories(): Promise<void> {
-  await Promise.all([
-    ensureDir(env.outputDirs.testCases),
-    ensureDir(env.outputDirs.locators),
-    ensureDir(env.outputDirs.generatedTests),
-    ensureDir(env.outputDirs.reports),
-  ]);
-}
-
 async function main(): Promise<void> {
-  await ensureOutputDirectories();
+  ensureOutputStructure();
 
   const server = new McpServer({
     name: "qa-ai-mcp-server-gits",

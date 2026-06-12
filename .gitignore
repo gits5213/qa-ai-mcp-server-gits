@@ -3,6 +3,7 @@ dist/
 .env
 src/output/**/*
 !src/output/**/.gitkeep
+qa-mcp-output/
 reports/
 *.log
 playwright-report/

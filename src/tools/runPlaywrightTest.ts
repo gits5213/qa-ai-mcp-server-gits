@@ -1,8 +1,6 @@
 import { z } from "zod";
 import { runPlaywrightTest } from "../services/testExecutionService.js";
-import { resolveSafePath } from "../utils/fileUtils.js";
-import { writeJsonFile } from "../utils/fileUtils.js";
-import path from "node:path";
+import { resolveSafePath, writeJsonFile, outputPath } from "../utils/fileUtils.js";
 
 const testCaseSchema = z
   .object({
@@ -34,8 +32,8 @@ export async function handleRunPlaywrightTest(
     testCases: input.testCases as Parameters<typeof runPlaywrightTest>[0]["testCases"],
   });
 
-  const reportPath = path.join("src/output/reports", `execution-${Date.now()}.json`);
-  await writeJsonFile(reportPath, result);
+  const reportFile = outputPath("reports", `execution-${Date.now()}.json`);
+  await writeJsonFile(reportFile, result);
 
   return {
     content: [
@@ -47,7 +45,7 @@ export async function handleRunPlaywrightTest(
               result.testStatus === "passed"
                 ? "Playwright tests executed successfully"
                 : "Playwright tests completed with failures",
-            reportFile: reportPath,
+            reportFile,
             result,
           },
           null,

@@ -1,6 +1,6 @@
 import type { BugPayload, CreateBugResult, Priority, TestCase, TestExecutionResult } from "../types/index.js";
 import { env, assertGitHubConfigured } from "../config/env.js";
-import { writeJsonFile } from "../utils/fileUtils.js";
+import { writeJsonFile, outputPath } from "../utils/fileUtils.js";
 import { logger } from "../utils/logger.js";
 import { maskSensitive } from "../utils/maskUtils.js";
 
@@ -146,7 +146,7 @@ export async function createBug(input: CreateBugInput): Promise<CreateBugResult>
 
   // Persist payload for audit
   const payloadPath = await writeJsonFile(
-    `src/output/reports/bug-payload-${input.testCaseDetails.testCaseId}.json`,
+    outputPath("reports", `bug-payload-${input.testCaseDetails.testCaseId}.json`),
     payload
   );
   logger.debug(`Bug payload saved: ${payloadPath}`);
