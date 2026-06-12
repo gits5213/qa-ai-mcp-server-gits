@@ -1,5 +1,8 @@
+# Source — not needed in published package (dist/ is pre-built)
 src/
-scripts/
+tsconfig.json
+
+# Dev & local only
 .env
 .env.*
 !.env.example
@@ -9,9 +12,11 @@ playwright-report/
 .git/
 .github/
 .vscode/
-tsconfig.json
 Dockerfile
-*.md
-!README.md
-!PUBLIC-INSTALL.md
-!DEPLOYMENT.md
+scripts/verify-all.mjs
+scripts/smoke-test.mjs
+scripts/test-mcp-start.mjs
+scripts/test-mcp-tools.mjs
+
+# NOTE: Do NOT add *.md here — it blocks README.md on npm.
+# Use package.json "files" whitelist instead.

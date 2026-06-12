@@ -1,6 +1,6 @@
 {
   "name": "qa-ai-mcp-server-gits",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "MCP server for QA automation: test scenarios, Playwright codegen, execution, and GitHub bug creation",
   "type": "module",
   "main": "dist/server.js",
@@ -49,6 +49,7 @@
     "mcp-config-examples",
     "prompts",
     "README.md",
+    "LICENSE",
     "PUBLIC-INSTALL.md",
     "DEPLOYMENT.md",
     ".env.example"
