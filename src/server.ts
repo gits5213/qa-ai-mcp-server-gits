@@ -120,7 +120,7 @@ async function main(): Promise<void> {
     "create_bug",
     {
       description:
-        "Create a GitHub issue from a failed test result (dry-run or real mode)",
+        "Create a bug ticket from a failed test — supports GitHub Issues, Jira, and Azure DevOps (dry-run or live)",
       inputSchema: createBugSchema,
     },
     withValidation(createBugSchema, handleCreateBug)

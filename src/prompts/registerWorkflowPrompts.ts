@@ -105,7 +105,7 @@ export function registerWorkflowPrompts(server: McpServer): void {
 - discover_stable_locators
 - generate_playwright_test
 - run_playwright_test
-- create_bug
+- create_bug (GitHub | Jira | Azure DevOps — set provider field)
 
 ## MCP Prompts (use these templates)
 - qa_automation_workflow — full workflow with your feature args

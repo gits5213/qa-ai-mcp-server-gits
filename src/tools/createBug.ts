@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { createBug } from "../services/githubBugService.js";
-import type { TestCase, TestExecutionResult } from "../types/index.js";
+import { createBug } from "../services/bugTrackingService.js";
+import type { BugProvider, TestCase, TestExecutionResult } from "../types/index.js";
 
 const failedTestResultSchema = z.object({
   testStatus: z.enum(["passed", "failed", "error"]),
@@ -29,6 +29,12 @@ const testCaseDetailsSchema = z.object({
 });
 
 export const createBugSchema = z.object({
+  provider: z
+    .enum(["github", "jira", "azure-devops"])
+    .optional()
+    .describe(
+      "Bug tracker: github (default), jira, or azure-devops. Falls back to BUG_PROVIDER env."
+    ),
   failedTestResult: failedTestResultSchema,
   testCaseDetails: testCaseDetailsSchema,
   screenshotPath: z.string().optional(),
@@ -46,6 +52,12 @@ export const createBugSchema = z.object({
 
 export type CreateBugInput = z.infer<typeof createBugSchema>;
 
+const PROVIDER_LABELS: Record<BugProvider, string> = {
+  github: "GitHub issue",
+  jira: "Jira issue",
+  "azure-devops": "Azure DevOps work item",
+};
+
 export async function handleCreateBug(
   input: CreateBugInput
 ): Promise<{ content: Array<{ type: "text"; text: string }> }> {
@@ -55,10 +67,7 @@ export async function handleCreateBug(
         {
           type: "text",
           text: JSON.stringify(
-            {
-              message: "Test passed — no bug created",
-              skipped: true,
-            },
+            { message: "Test passed — no bug created", skipped: true },
             null,
             2
           ),
@@ -68,6 +77,7 @@ export async function handleCreateBug(
   }
 
   const result = await createBug({
+    provider: input.provider as BugProvider | undefined,
     failedTestResult: input.failedTestResult as TestExecutionResult,
     testCaseDetails: input.testCaseDetails as TestCase,
     screenshotPath: input.screenshotPath ?? input.failedTestResult.screenshotPath,
@@ -83,6 +93,8 @@ export async function handleCreateBug(
     severity: input.severity,
   });
 
+  const label = PROVIDER_LABELS[result.provider];
+
   return {
     content: [
       {
@@ -91,9 +103,10 @@ export async function handleCreateBug(
           {
             message:
               result.mode === "dry-run"
-                ? "Bug payload generated (dry-run). Set dryRun=false and confirmed=true to create GitHub issue."
-                : `GitHub issue created: ${result.issueUrl}`,
+                ? `Bug payload generated (dry-run) for ${label}. Set dryRun=false and confirmed=true to create.`
+                : `${label} created: ${result.issueUrl} (${result.issueKey ?? result.issueNumber})`,
             result,
+            supportedProviders: ["github", "jira", "azure-devops"],
           },
           null,
           2

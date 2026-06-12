@@ -2,6 +2,10 @@ const SENSITIVE_PATTERNS: Array<{ pattern: RegExp; replacement: string }> = [
   // GitHub tokens
   { pattern: /ghp_[a-zA-Z0-9]{20,}/g, replacement: "ghp_***MASKED***" },
   { pattern: /github_pat_[a-zA-Z0-9_]+/g, replacement: "github_pat_***MASKED***" },
+  // Azure DevOps PAT (52 char base64-like)
+  { pattern: /AZURE_DEVOPS_PAT[=:\s]*[a-zA-Z0-9]{20,}/gi, replacement: "AZURE_DEVOPS_PAT=***MASKED***" },
+  // Jira API token
+  { pattern: /JIRA_API_TOKEN[=:\s]*[a-zA-Z0-9]{20,}/gi, replacement: "JIRA_API_TOKEN=***MASKED***" },
   // Bearer tokens
   { pattern: /Bearer\s+[a-zA-Z0-9._-]+/gi, replacement: "Bearer ***MASKED***" },
   // Basic auth in URLs

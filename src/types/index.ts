@@ -100,9 +100,13 @@ export interface BugPayload {
   severity: string;
 }
 
+export type BugProvider = "github" | "jira" | "azure-devops";
+
 export interface CreateBugResult {
   mode: "dry-run" | "created";
+  provider: BugProvider;
   payload: BugPayload;
   issueUrl?: string;
+  issueKey?: string;
   issueNumber?: number;
 }
