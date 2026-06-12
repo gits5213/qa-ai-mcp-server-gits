@@ -27,6 +27,7 @@ import {
   handleRunPlaywrightTest,
 } from "./tools/runPlaywrightTest.js";
 import { createBugSchema, handleCreateBug } from "./tools/createBug.js";
+import { registerWorkflowPrompts } from "./prompts/registerWorkflowPrompts.js";
 
 /** Wraps tool handlers with Zod validation and consistent error responses. */
 function withValidation<T extends z.ZodType>(
@@ -124,6 +125,8 @@ async function main(): Promise<void> {
     },
     withValidation(createBugSchema, handleCreateBug)
   );
+
+  registerWorkflowPrompts(server);
 
   const transport = new StdioServerTransport();
   await server.connect(transport);

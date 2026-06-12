@@ -47,6 +47,19 @@ Add to your **automation project** `.vscode/mcp.json`:
 
 **Settings → MCP** → enable `qa-ai-mcp-server-gits` → restart.
 
+### 4. Use built-in MCP prompts (no copy-paste)
+
+In Cursor Agent mode, open the **MCP prompts** picker:
+
+| Prompt | Description |
+|--------|-------------|
+| `qa_automation_workflow` | Full workflow — pass your feature story & URL |
+| `qa_automation_workflow_example` | Pre-filled login demo |
+| `qa_automation_workflow_short` | Compact workflow |
+| `qa_automation_instructions` | Setup guide |
+
+Markdown template shipped in npm: `prompts/MCP-QA-AUTOMATION-TEMPLATE.md`
+
 ---
 
 ## Claude Desktop

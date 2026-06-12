@@ -13,7 +13,7 @@ const client = new Client({ name: "verify-client", version: "1.0.0" });
 await client.connect(transport);
 
 const { tools } = await client.listTools();
-const expected = [
+const expectedTools = [
   "generate_test_scenarios",
   "generate_test_cases",
   "discover_stable_locators",
@@ -22,14 +22,33 @@ const expected = [
   "create_bug",
 ];
 
-const names = tools.map((t) => t.name);
-const missing = expected.filter((e) => !names.includes(e));
+const toolNames = tools.map((t) => t.name);
+const missingTools = expectedTools.filter((e) => !toolNames.includes(e));
 
-if (missing.length === 0) {
-  console.log(`✅ All ${expected.length} MCP tools registered:`);
-  names.forEach((n) => console.log(`   - ${n}`));
+if (missingTools.length === 0) {
+  console.log(`✅ All ${expectedTools.length} MCP tools registered:`);
+  toolNames.forEach((n) => console.log(`   - ${n}`));
 } else {
-  console.error("❌ Missing tools:", missing.join(", "));
+  console.error("❌ Missing tools:", missingTools.join(", "));
+  process.exit(1);
+}
+
+const { prompts } = await client.listPrompts();
+const expectedPrompts = [
+  "qa_automation_workflow",
+  "qa_automation_workflow_example",
+  "qa_automation_workflow_short",
+  "qa_automation_instructions",
+];
+
+const promptNames = prompts.map((p) => p.name);
+const missingPrompts = expectedPrompts.filter((e) => !promptNames.includes(e));
+
+if (missingPrompts.length === 0) {
+  console.log(`\n✅ All ${expectedPrompts.length} MCP prompts registered:`);
+  promptNames.forEach((n) => console.log(`   - ${n}`));
+} else {
+  console.error("❌ Missing prompts:", missingPrompts.join(", "));
   process.exit(1);
 }
 

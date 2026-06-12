@@ -3,17 +3,20 @@
 [![npm version](https://img.shields.io/npm/v/qa-ai-mcp-server-gits)](https://www.npmjs.com/package/qa-ai-mcp-server-gits)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-MCP server for end-to-end QA automation: test scenario generation, Playwright locator discovery, TypeScript test codegen, test execution, and GitHub issue creation for failures.
+MCP server for end-to-end QA automation: test scenario generation, Playwright locator discovery, TypeScript test codegen, test execution, and GitHub issue creation.
 
-**Repository:** https://github.com/gits5213/qa-ai-mcp-server-gits
+- **npm:** https://www.npmjs.com/package/qa-ai-mcp-server-gits
+- **GitHub:** https://github.com/gits5213/qa-ai-mcp-server-gits
 
 ---
 
-## Public install (recommended)
+## Quick Start
 
-### npm — one command in Cursor
+```bash
+npx playwright install chromium   # one-time per machine
+```
 
-Add to your **automation project** `.vscode/mcp.json`:
+Add to your automation project `.vscode/mcp.json`:
 
 ```json
 {
@@ -33,40 +36,103 @@ Add to your **automation project** `.vscode/mcp.json`:
 }
 ```
 
-Then restart Cursor and enable the MCP server.
-
-Generated artifacts appear in **your project**: `qa-mcp-output/`
-
-📖 Full guide: [PUBLIC-INSTALL.md](./PUBLIC-INSTALL.md)  
-📦 More options: [DEPLOYMENT.md](./DEPLOYMENT.md)  
-📋 Config examples: [mcp-config-examples/](./mcp-config-examples/)
-
-### Publish to npm (maintainers)
-
-```bash
-npm login
-npm run build
-npm publish --access public
-```
-
-Or tag a GitHub Release — CI publishes automatically when `NPM_TOKEN` secret is set.
+Restart Cursor → **Settings → MCP** → enable `qa-ai-mcp-server-gits`.
 
 ---
 
-## Features
+## MCP Tools (6)
 
 | Tool | Description |
 |------|-------------|
-| `generate_test_scenarios` | Positive, negative, boundary, validation, role-based, accessibility, security, and E2E scenarios |
+| `generate_test_scenarios` | Scenarios: positive, negative, boundary, validation, role-based, accessibility, security, E2E |
 | `generate_test_cases` | Detailed automation-ready test cases |
-| `discover_stable_locators` | Playwright browser scan with accessibility-first locator priority |
-| `generate_playwright_test` | Page Object Model Playwright TypeScript framework |
-| `run_playwright_test` | Execute tests; capture screenshots, traces, videos |
+| `discover_stable_locators` | Playwright scan — role → label → placeholder → text → testId → CSS → XPath |
+| `generate_playwright_test` | Page Object Model + Playwright TypeScript framework |
+| `run_playwright_test` | Run tests; capture screenshots, traces, videos |
 | `create_bug` | GitHub issues from failures (dry-run or live) |
 
 ---
 
-## Developer setup (GitHub clone)
+## MCP Prompts (4)
+
+Invoke from Cursor MCP prompts picker — no copy-paste needed:
+
+| Prompt | Description |
+|--------|-------------|
+| `qa_automation_workflow` | Full workflow — pass featureName, userStory, acceptanceCriteria, applicationUrl |
+| `qa_automation_workflow_example` | Pre-filled login demo (Applitools) |
+| `qa_automation_workflow_short` | Compact workflow |
+| `qa_automation_instructions` | Setup and usage guide |
+
+---
+
+## Output
+
+With `QA_MCP_PROJECT_ROOT` set, files are written to **your project**:
+
+```
+qa-mcp-output/
+├── test-cases/
+├── locators/
+├── generated-tests/
+└── reports/
+```
+
+---
+
+## Environment Variables
+
+| Variable | Required | Description |
+|----------|----------|-------------|
+| `QA_MCP_PROJECT_ROOT` | Recommended | Your automation workspace path |
+| `GITHUB_TOKEN` | For live bugs | GitHub PAT (`repo` scope) |
+| `GITHUB_OWNER` | For live bugs | GitHub org or username |
+| `GITHUB_REPO` | For live bugs | Target repository |
+| `ALLOW_PRODUCTION_URLS` | No | `true` to allow production URLs |
+| `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD` | No | `1` to skip Chromium on install |
+
+---
+
+## License
+
+MIT © [gits5213](https://github.com/gits5213)
+
+---
+
+# 📖 Instructions
+
+> **Complete setup, workflow, and prompt template guide for public users.**
+
+---
+
+## 1. Installation
+
+### Option A — npm (recommended for public users)
+
+No clone required. Cursor runs the server via `npx`:
+
+```json
+{
+  "mcpServers": {
+    "qa-ai-mcp-server-gits": {
+      "command": "npx",
+      "args": ["-y", "qa-ai-mcp-server-gits"],
+      "env": {
+        "QA_MCP_PROJECT_ROOT": "${workspaceFolder}",
+        "LOG_LEVEL": "info"
+      }
+    }
+  }
+}
+```
+
+Install Playwright browser once:
+
+```bash
+npx playwright install chromium
+```
+
+### Option B — GitHub clone (developers)
 
 ```bash
 git clone https://github.com/gits5213/qa-ai-mcp-server-gits.git
@@ -75,8 +141,6 @@ npm install
 cp .env.example .env
 npm run build
 ```
-
-Cursor config when this repo is your workspace:
 
 ```json
 {
@@ -90,70 +154,270 @@ Cursor config when this repo is your workspace:
 }
 ```
 
+### Claude Desktop (macOS)
+
+Edit `~/Library/Application Support/Claude/claude_desktop_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "qa-ai-mcp-server-gits": {
+      "command": "npx",
+      "args": ["-y", "qa-ai-mcp-server-gits"],
+      "env": {
+        "QA_MCP_PROJECT_ROOT": "/absolute/path/to/your/automation-project",
+        "GITHUB_TOKEN": "ghp_your_token",
+        "GITHUB_OWNER": "your-org",
+        "GITHUB_REPO": "your-repo"
+      }
+    }
+  }
+}
+```
+
+Restart Claude Desktop after saving.
+
 ---
 
-## Environment variables
+## 2. Enable in Cursor
 
-| Variable | Required | Description |
-|----------|----------|-------------|
-| `QA_MCP_PROJECT_ROOT` | Recommended (npm) | Your automation workspace — output goes to `qa-mcp-output/` |
-| `GITHUB_TOKEN` | For live bugs | GitHub PAT with `repo` scope |
-| `GITHUB_OWNER` | For live bugs | GitHub org or username |
-| `GITHUB_REPO` | For live bugs | Target repository |
-| `ALLOW_PRODUCTION_URLS` | No | `true` to allow production-like URLs |
-| `LOG_LEVEL` | No | `debug`, `info`, `warn`, `error` |
-| `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD` | No | `1` to skip browser install on `npm install` |
+1. Open your **automation project** in Cursor (not the MCP server repo)
+2. Ensure `.vscode/mcp.json` contains the config above
+3. Go to **Cursor Settings → MCP** (or **Features → MCP**)
+4. Enable `qa-ai-mcp-server-gits`
+5. **Restart Cursor**
+6. Confirm you see **6 tools** and **4 prompts**
 
 ---
 
-## Output locations
+## 3. Use Built-in MCP Prompts (easiest)
 
-| Mode | Output path |
-|------|-------------|
-| npm + `QA_MCP_PROJECT_ROOT` | `<your-project>/qa-mcp-output/` |
-| GitHub clone (dev) | `<repo>/src/output/` |
+In **Agent mode**, open the MCP **prompts** picker:
+
+### Quick demo — login example
+
+Select: **`qa_automation_workflow_example`**
+
+Runs the full workflow for Applitools demo login automatically.
+
+### Custom feature
+
+Select: **`qa_automation_workflow`** and provide:
+
+| Argument | Required | Example |
+|----------|----------|---------|
+| `featureName` | Yes | `UserLogin` |
+| `userStory` | Yes | `As a user, I want to...` |
+| `acceptanceCriteria` | Yes | Numbered list |
+| `applicationUrl` | Yes | `https://demo.applitools.com/` |
+| `priority` | No | `high` |
+| `pageName` | No | `LoginPage` |
+| `environment` | No | `test` |
+| `module` | No | `Authentication` |
+| `businessRules` | No | Optional rules |
+| `featureFolder` | No | `userlogin` |
+
+### Compact workflow
+
+Select: **`qa_automation_workflow_short`** with the same arguments.
+
+### Help
+
+Select: **`qa_automation_instructions`** for setup guide.
+
+---
+
+## 4. Full QA Workflow (manual steps)
+
+Run these MCP tools **in order** in Agent mode:
+
+| Step | Tool | Purpose |
+|------|------|---------|
+| 1 | `generate_test_scenarios` | Create scenarios from user story & acceptance criteria |
+| 2 | `generate_test_cases` | Convert scenarios to detailed test cases |
+| 3 | `discover_stable_locators` | Open app in Playwright; find stable locators |
+| 4 | `generate_playwright_test` | Generate POM Playwright TypeScript framework |
+| 5 | `run_playwright_test` | Execute tests; capture failures & artifacts |
+| 6 | `create_bug` | Create GitHub issue (dry-run first) |
+
+---
+
+## 5. Copy/Paste Prompt Template
+
+Paste into **Cursor Agent mode** and replace placeholders:
 
 ```
+You are my QA Automation Engineer. Use the qa-ai-mcp-server-gits MCP tools to design, generate, and validate Playwright TypeScript automation.
+
+## Feature Under Test
+
+**Feature Name:** UserLogin
+**Module:** Authentication
+**Priority:** high
+**Application URL:** https://demo.applitools.com/
+**Environment:** demo
+
+## User Story
+
+As a user, I want to login with valid credentials so that I can access my dashboard.
+
+## Acceptance Criteria
+
+1. User can login with valid username and password.
+2. After successful login, URL should contain app.html.
+3. Invalid login should show an error message.
+
+---
+
+## Workflow — MCP tools in order
+
+1. generate_test_scenarios (featureName: UserLogin, priority: high)
+2. generate_test_cases (scenarios from step 1)
+3. discover_stable_locators (applicationUrl, pageName: LoginPage)
+4. generate_playwright_test (allureReporting, screenshotOnFailure, traceOnFailure: true)
+5. run_playwright_test (generated spec, headless: true)
+6. If fail → create_bug (dryRun: true first)
+
+## Output
+
 qa-mcp-output/
 ├── test-cases/
 ├── locators/
 ├── generated-tests/
 └── reports/
+
+Begin with Step 1 now.
+```
+
+### Short prompt
+
+```
+Use qa-ai-mcp-server-gits MCP tools for UserLogin at https://demo.applitools.com/
+Story: login with valid credentials → dashboard
+AC: valid login works, URL contains app.html, invalid login shows error
+Run: generate_test_scenarios → generate_test_cases → discover_stable_locators → generate_playwright_test → run_playwright_test
+If fail: create_bug (dryRun: true)
 ```
 
 ---
 
-## Security
+## 6. Example Tool Inputs
 
-- Secrets loaded from `.env` / MCP env — **never logged** (masked)
+### generate_test_scenarios
+
+```json
+{
+  "userStory": "As a user, I want to login with valid credentials so that I can access my dashboard.",
+  "acceptanceCriteria": [
+    "User can login with valid username and password.",
+    "After successful login, URL should contain app.html.",
+    "Invalid login should show an error message."
+  ],
+  "featureName": "UserLogin",
+  "priority": "high"
+}
+```
+
+### discover_stable_locators
+
+```json
+{
+  "applicationUrl": "https://demo.applitools.com/",
+  "pageName": "LoginPage",
+  "scenarioSteps": ["Enter username", "Enter password", "Click Sign in"]
+}
+```
+
+### create_bug (dry-run)
+
+```json
+{
+  "failedTestResult": {
+    "testStatus": "failed",
+    "errorMessage": "Assertion failed",
+    "executionSummary": "1 test failed"
+  },
+  "testCaseDetails": {
+    "testCaseId": "TC-USERLOGIN-001",
+    "testCaseTitle": "Verify valid login",
+    "testType": "positive",
+    "priority": "high",
+    "module": "Authentication",
+    "testSteps": ["1. Navigate to login", "2. Enter credentials", "3. Submit"],
+    "expectedResult": "User is logged in"
+  },
+  "applicationUrl": "https://demo.applitools.com/",
+  "environment": "demo",
+  "browser": "chromium",
+  "dryRun": true
+}
+```
+
+For a **real GitHub issue**: `"dryRun": false, "confirmed": true` (requires `GITHUB_TOKEN`, `GITHUB_OWNER`, `GITHUB_REPO`).
+
+---
+
+## 7. Run Generated Playwright Tests
+
+After `generate_playwright_test`, install Playwright in the output folder:
+
+```bash
+cd qa-mcp-output/generated-tests/userlogin
+npm init -y
+npm install -D @playwright/test
+npx playwright install
+npx playwright test
+```
+
+Update `data/userData.json` with valid credentials before expecting passes.
+
+---
+
+## 8. GitHub Bug Filing
+
+Set in MCP `env` or `.env`:
+
+```env
+GITHUB_TOKEN=ghp_your_personal_access_token
+GITHUB_OWNER=your-github-org
+GITHUB_REPO=your-automation-repo
+```
+
+- Default: **dry-run** (payload only)
+- Live issue: `dryRun: false` + `confirmed: true`
+
+---
+
+## 9. Troubleshooting
+
+| Problem | Solution |
+|---------|----------|
+| MCP tools not visible | Restart Cursor; run `npm run build` if using git clone |
+| Locator discovery fails | `npx playwright install chromium` |
+| Output not in my project | Set `QA_MCP_PROJECT_ROOT` to `${workspaceFolder}` |
+| Production URL blocked | Set `ALLOW_PRODUCTION_URLS=true` |
+| Tests fail after codegen | Update `data/userData.json` with real credentials |
+| npm page outdated | Maintainer must republish: `npm publish --access public` |
+
+---
+
+## 10. Security
+
+- Tokens and passwords are **masked in logs**
 - File writes restricted to project root
 - Only `npx playwright test` allowed (no arbitrary shell)
-- Production URLs blocked unless `ALLOW_PRODUCTION_URLS=true`
-- Bug creation defaults to **dry-run**
+- Production URLs blocked by default
+- Bug creation requires explicit confirmation
 
 ---
 
-## Scripts
+## 11. Links & Support
 
-| Command | Description |
-|---------|-------------|
-| `npm run build` | Compile TypeScript |
-| `npm start` | Run MCP server (stdio) |
-| `npm run dev` | Dev mode with tsx |
-| `npm run setup` | Install Playwright Chromium |
-| `npm run verify` | Full verification suite |
-| `npm run test:mcp` | Verify 6 MCP tools register |
+- **npm:** https://www.npmjs.com/package/qa-ai-mcp-server-gits
+- **GitHub:** https://github.com/gits5213/qa-ai-mcp-server-gits
+- **Issues:** https://github.com/gits5213/qa-ai-mcp-server-gits/issues
+- **Prompt template file:** `prompts/MCP-QA-AUTOMATION-TEMPLATE.md` (included in package)
 
 ---
 
-## Usage workflow
-
-See [PUBLIC-INSTALL.md](./PUBLIC-INSTALL.md) and tool examples in previous docs.
-
-1. `generate_test_scenarios` → 2. `generate_test_cases` → 3. `discover_stable_locators` → 4. `generate_playwright_test` → 5. `run_playwright_test` → 6. `create_bug`
-
----
-
-## License
-
-MIT © [gits5213](https://github.com/gits5213)
+**Made with ❤️ by [gits5213](https://github.com/gits5213) for QA automation teams.**
